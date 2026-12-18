@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — MinhPhucMediaAuto</title>
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --card: #ffffff;
+      --text: #18221d;
+      --muted: #4b5d53;
+      --accent: #147a46;
+      --border: #dce5df;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 34px;
+    }
+    .crumb {
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+    .crumb a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    h1 { margin: 0 0 6px; font-size: 28px; }
+    .updated { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+    h2 { font-size: 18px; margin: 24px 0 8px; }
+    p, li { color: var(--muted); }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="crumb"><a href="./index.html">&larr; Back to MinhPhucMediaAuto</a></div>
+      <h1>Privacy Policy</h1>
+      <div class="updated">Effective Date: December 18, 2026 • Application: MinhPhucMediaAuto</div>
+
+      <p>
+        This Privacy Policy explains how <strong>MinhPhucMediaAuto</strong> ("the Application"), operated for the health-education
+        channel <strong>Sự Thật Về Sức Khỏe</strong> (GitHub: <code>up10xmarketing-afk</code>), handles information when authorized
+        to connect to third-party social media APIs including TikTok, Meta (Facebook, Instagram, Threads), YouTube, and Pinterest.
+      </p>
+
+      <h2>1. Data Accessed Through Official APIs</h2>
+      <p>Depending on the permissions explicitly approved by the channel owner during OAuth login, the Application accesses only:</p>
+      <ul>
+        <li>Basic channel/profile identifiers (such as account ID, display name, username, and creator capabilities).</li>
+        <li>Publishing and scheduling status of media uploads, posts, pins, or comments initiated by the operator.</li>
+        <li>OAuth access tokens and refresh tokens required to maintain authorized publishing sessions.</li>
+      </ul>
+
+      <h2>2. How Data Is Used</h2>
+      <ul>
+        <li>To authenticate the channel owner's session and confirm account identity prior to posting.</li>
+        <li>To upload, schedule, and publish creator-approved videos, captions, titles, and replies.</li>
+        <li>To verify publication status and alert the operator if a scheduled post encounters an API error.</li>
+      </ul>
+      <p>
+        The Application does <strong>not</strong> use platform data for advertising profiling, model training, data brokering, or
+        unauthorized tracking of third-party users.
+      </p>
+
+      <h2>3. Storage &amp; Security</h2>
+      <p>
+        OAuth credentials, refresh tokens, and publishing logs are stored locally on the channel operator's controlled workstation
+        rather than on public third-party databases. Static pages hosted on GitHub Pages (including the OAuth callback helper)
+        process URL query parameters strictly inside your local browser memory and do not transmit or log authorization codes to
+        any external server.
+      </p>
+
+      <h2>4. Data Sharing &amp; Retention</h2>
+      <p>
+        We do not sell, rent, or transfer API data to any third parties. Data is communicated solely between the operator's
+        workstation and the official API endpoints of the selected platform. Tokens are retained only while the integration
+        remains active and are refreshed or replaced in place.
+      </p>
+
+      <h2>5. Revocation &amp; Deletion</h2>
+      <p>
+        You may revoke the Application's access at any time directly from your account security / connected apps settings on
+        TikTok, Google/YouTube, Meta/Instagram/Threads, or Pinterest, and delete local token files from the workstation to
+        immediately stop all API access.
+      </p>
+
+      <h2>6. Contact</h2>
+      <p>
+        Questions or deletion requests may be directed to the <strong>Sự Thật Về Sức Khỏe</strong> channel administration team
+        via its official social profiles or GitHub account <code>up10xmarketing-afk</code>.
+      </p>
+    </div>
+  </div>
+</body>
+</html>

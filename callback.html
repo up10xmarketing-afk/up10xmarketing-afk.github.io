@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OAuth Callback — MinhPhucMediaAuto</title>
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --card: #ffffff;
+      --text: #18221d;
+      --muted: #4b5d53;
+      --accent: #147a46;
+      --warn-bg: #fff6e5;
+      --warn-text: #8a5300;
+      --border: #dce5df;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+    }
+    h1 { margin: 0 0 8px; font-size: 24px; }
+    p { margin: 0 0 16px; color: var(--muted); }
+    .field { margin-bottom: 16px; }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+    input, textarea {
+      width: 100%;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fafcfb;
+      color: var(--text);
+    }
+    button {
+      padding: 0 14px;
+      min-height: 38px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    button:hover { opacity: 0.92; }
+    .note {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 18px;
+      display: none;
+    }
+    .back { margin-top: 16px; font-size: 13px; }
+    .back a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>OAuth Authorization Callback</h1>
+      <p>
+        This local browser helper captures OAuth query parameters after you approve <strong>MinhPhucMediaAuto</strong>.
+        Nothing on this page is sent to any external server.
+      </p>
+
+      <div id="errBox" class="note"></div>
+
+      <div class="field">
+        <label for="fullUrl">Full Callback URL (copy &amp; paste into local setup script)</label>
+        <div class="row">
+          <textarea id="fullUrl" rows="3" readonly></textarea>
+          <button type="button" onclick="copyField('fullUrl', this)">Copy URL</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="codeVal">Authorization Code (<code>code</code>)</label>
+        <div class="row">
+          <input id="codeVal" type="text" readonly />
+          <button type="button" onclick="copyField('codeVal', this)">Copy Code</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="stateVal">CSRF State (<code>state</code>)</label>
+        <div class="row">
+          <input id="stateVal" type="text" readonly />
+          <button type="button" onclick="copyField('stateVal', this)">Copy State</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="scopesVal">Granted Scopes (<code>scopes</code> / <code>scope</code>)</label>
+        <input id="scopesVal" type="text" readonly />
+      </div>
+
+      <div class="back"><a href="./index.html">&larr; Return to MinhPhucMediaAuto Home</a></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var code = params.get("code") || "";
+      var state = params.get("state") || "";
+      var scopes = params.get("scopes") || params.get("scope") || "";
+      var err = params.get("error") || "";
+      var errDesc = params.get("error_description") || "";
+
+      document.getElementById("fullUrl").value = window.location.href;
+      document.getElementById("codeVal").value = code || "(waiting for OAuth redirect...)";
+      document.getElementById("stateVal").value = state || "(none)";
+      document.getElementById("scopesVal").value = scopes || "(none)";
+
+      if (err) {
+        var box = document.getElementById("errBox");
+        box.style.display = "block";
+        box.textContent = "OAuth Error: " + err + (errDesc ? " — " + errDesc : "");
+      }
+    })();
+
+    function copyField(id, btn) {
+      var el = document.getElementById(id);
+      el.select();
+      el.setSelectionRange(0, 99999);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(el.value);
+      } else {
+        document.execCommand("copy");
+      }
+      var old = btn.textContent;
+      btn.textContent = "Copied!";
+      setTimeout(function () { btn.textContent = old; }, 1500);
+    }
+  </script>
+</body>
+</html>
